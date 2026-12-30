@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import Head from 'next/head';
 import { getProjects, getWriteups, subscribe } from '../lib/api';
+import { useTheme } from 'next-themes';
 
 const YOUTUBE_URL = process.env.NEXT_PUBLIC_YOUTUBE_URL || 'https://youtube.com/@cybernuggetz-iam';
 const GITHUB_URL = 'https://github.com/yusufisiaqcyber';
@@ -8,17 +9,13 @@ const LINKEDIN_URL = 'https://linkedin.com/in/yusuf-isiaq';
 const EMAIL = 'yusufisiaqcyber@gmail.com';
 
 export default function Home() {
-  const [dark, setDark] = useState(true);
+  const { resolvedTheme, setTheme } = useTheme();
   const [projects, setProjects] = useState<any[]>([]);
   const [writeups, setWriteups] = useState<any[]>([]);
   const [email, setEmail] = useState('');
   const [subName, setSubName] = useState('');
   const [subStatus, setSubStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [menuOpen, setMenuOpen] = useState(false);
-
-  useEffect(() => {
-    document.body.className = dark ? 'dark' : '';
-  }, [dark]);
 
   useEffect(() => {
     getProjects().then(setProjects).catch(() => {});
@@ -60,7 +57,7 @@ export default function Home() {
           --tag-bg: #E6F1FB; --tag-c: #0C447C; --tag-b: #B5D4F4;
           --stat-bg: #E6F1FB; --stat-n: #0C447C;
         }
-        body.dark {
+        html.dark body {
           --bg: #0f1117; --bg2: #181c27; --bg3: #0c1e33;
           --text: #e8eaf0; --text2: #8b92a5;
           --blue: #378ADD; --blue2: #85B7EB; --blue3: #185FA5;
@@ -185,9 +182,15 @@ export default function Home() {
             <a href="#about">About</a>
             <a href="#contact">Contact</a>
           </div>
-          <button className="toggle" onClick={() => setDark(d => !d)}>
-            {dark ? '☀ Light' : '☾ Dark'}
-          </button>
+          <button
+            className="toggle"
+            onClick={() =>
+              setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')
+            }
+            aria-label="Toggle color theme"
+          >
+            {resolvedTheme === 'dark' ? '☀ Light' : '☾ Dark'}
+        </button>
         </div>
       </nav>
 
