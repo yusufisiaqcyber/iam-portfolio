@@ -5,7 +5,7 @@ import { useTheme } from 'next-themes';
 
 const YOUTUBE_URL = process.env.NEXT_PUBLIC_YOUTUBE_URL || 'https://youtube.com/@cybernuggetz-iam';
 const GITHUB_URL = 'https://github.com/yusufisiaqcyber';
-const LINKEDIN_URL = 'https://linkedin.com/in/yusuf-isiaq';
+const LINKEDIN_URL = 'https://linkedin.com/in/cybernuggetz';
 const EMAIL = 'yusufisiaqcyber@gmail.com';
 
 export default function Home() {
