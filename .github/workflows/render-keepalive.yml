@@ -13,7 +13,7 @@ jobs:
     steps:
       - name: Ping backend health endpoint
         env:
-          HEALTH_URL: https://iam-portfolio-backend.onrender.com/api/health
+          HEALTH_URL: https://api.cybernuggetz.name.ng/api/health
         run: |
           for attempt in 1 2 3 4 5 6; do
             echo "Health check attempt ${attempt}/6"
