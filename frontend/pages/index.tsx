@@ -172,7 +172,7 @@ export default function Home() {
 
       {/* NAV */}
       <nav>
-        <span className="logo">&lt;IAM.Engineer <span>/&gt;</span></span>
+        <span className="logo">&lt;IAM.Engineer/&gt;</span>
         <div className="nav-right">
           <div className="nav-links">
             <a href="#projects">Projects</a>
