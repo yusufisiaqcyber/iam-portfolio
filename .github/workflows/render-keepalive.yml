@@ -1,0 +1,32 @@
+name: Keep Render backend awake
+
+on:
+  schedule:
+    # Every 10 minutes, offset from the top of the hour to reduce queue delays.
+    - cron: "7,17,27,37,47,57 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping-backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Ping backend health endpoint
+        env:
+          HEALTH_URL: https://iam-portfolio-backend.onrender.com/api/health
+        run: |
+          for attempt in 1 2 3 4 5 6; do
+            echo "Health check attempt ${attempt}/6"
+            if curl --fail --silent --show-error --max-time 20 "${HEALTH_URL}"; then
+              echo
+              echo "Backend health check succeeded."
+              exit 0
+            fi
+            if [ "${attempt}" -lt 6 ]; then
+              echo "Backend not ready; waiting 15 seconds before retry."
+              sleep 15
+            fi
+          done
+
+          echo "Backend health check failed after 6 attempts."
+          exit 1
